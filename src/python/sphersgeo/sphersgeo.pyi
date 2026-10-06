@@ -448,9 +448,7 @@ class SphericalPoint(Geometry, GeometricRelationships, GeometricOperations):
     def __div__(self, other: SphericalPointInputs) -> SphericalPoint: ...
     def __eq__(self, other) -> bool: ...
 
-class MultiSphericalPoint(
-    Geometry, MultiGeometry, GeometricRelationships, GeometricOperations
-):
+class MultiSphericalPoint(Geometry, MultiGeometry, GeometricRelationships, GeometricOperations):
     """collection of multiple points on the sphere"""
 
     def __init__(
@@ -594,7 +592,7 @@ class ArcString(Geometry, GeometricRelationships, GeometricOperations):
     def boundary(self) -> MultiSphericalPoint | None: ...
     def __eq__(self, other) -> bool: ...
 
-class MultiArcString(Geometry, GeometricRelationships, GeometricOperations):
+class MultiArcString(Geometry, MultiGeometry, GeometricRelationships, GeometricOperations):
     """collection of multiple series of great circle arcs (arcstrings)"""
 
     def __init__(
@@ -674,7 +672,7 @@ class SphericalPolygon(Geometry, GeometricRelationships, GeometricOperations):
     def boundary(self) -> ArcString: ...
     def __eq__(self, other) -> bool: ...
 
-class MultiSphericalPolygon(Geometry, GeometricRelationships, GeometricOperations):
+class MultiSphericalPolygon(Geometry, MultiGeometry, GeometricRelationships, GeometricOperations):
     """collection of multiple polygons on the sphere"""
 
     def __init__(self, polygons: MultiSphericalPolygonInputs) -> MultiSphericalPolygon:
