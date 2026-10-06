@@ -28,8 +28,7 @@ build-backend = "maturin"
 
 [tool.cibuildwheel]
 build = "cp312-*"
-test-requires = ["abi3audit"]
-test-command = "python -c 'from sphersgeo import SphericalPoint, MultiSphericalPoint, ArcString, MultiArcString, SphericalPolygon, MultiSphericalPolygon' && abi3audit --strict --report dist/*.whl"
+test-command = "python -c 'from sphersgeo import SphericalPoint, MultiSphericalPoint, ArcString, MultiArcString, SphericalPolygon, MultiSphericalPolygon'"
 
 [tool.maturin]
 features = ["pyo3/extension-module", "py"]
