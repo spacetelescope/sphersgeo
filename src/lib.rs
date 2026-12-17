@@ -13,7 +13,7 @@ use pyo3::prelude::*;
 extern crate numpy;
 
 #[cfg(feature = "py")]
-#[pymodule(name = "sphersgeo")]
+#[pymodule(name = "__core")]
 mod py_sphersgeo {
     use super::*;
     use crate::geometry::{
