@@ -27,7 +27,7 @@ requires = ["maturin>=1.9,<2.0"]
 build-backend = "maturin"
 
 [tool.cibuildwheel]
-build = "cp312-*"
+build = ["cp312-*", "cp315t-*"]
 test-command = "python -c 'from sphersgeo import SphericalPoint, MultiSphericalPoint, ArcString, MultiArcString, SphericalPolygon, MultiSphericalPolygon'"
 
 [tool.maturin]
