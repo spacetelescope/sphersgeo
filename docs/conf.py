@@ -54,8 +54,8 @@ default_role = "obj"
 html_theme = "furo"
 html_static_path = ["_static"]
 html_theme_options = {
-    "light_logo": "stsci_sec_combo_mark_horizonal_light_bkgd.svg",
-    "dark_logo": "stsci_sec_combo_mark_horizonal_light_bkgd.svg",
+    "light_logo": "stsci_sec_combo_mark_light_bkgd.svg",
+    "dark_logo": "stsci_sec_combo_mark_dark_bkgd.svg",
 }
 html_last_updated_fmt = "%b %d, %Y"
 html_domain_indices = True
