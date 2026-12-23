@@ -360,7 +360,7 @@ pub fn arc_interpolate_points(
         .collect())
 }
 
-/// single point on the unit sphere, represented internally as a 3-dimensional Cartesian point (X, Y, Z) with origin at the center of the unit sphere
+/// single point on the sphere, represented internally as a 3-dimensional Cartesian point (X, Y, Z) with origin at the center of the unit sphere
 #[cfg_attr(feature = "py", pyclass(from_py_object, str))]
 #[derive(Clone, Debug)]
 pub struct SphericalPoint {
@@ -1269,7 +1269,7 @@ impl Sum for MultiSphericalPoint {
 
 impl Display for MultiSphericalPoint {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{self}")
+        write!(f, "MultiSphericalPoint({:?})", self.xyzs)
     }
 }
 

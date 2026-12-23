@@ -15,27 +15,34 @@
 
 [`sphersgeo`](https://sphersgeo.readthedocs.io) is an object-oriented spherical geometry package written in Rust with Python accessor classes and methods.
 
-> [!IMPORTANT]
-> `sphersgeo` is still in development
-> and does not currently implement all the robust functionality provided by
-> planar geometry packages such as [`geo`](https://docs.rs/geo/) or [Shapely](https://shapely.readthedocs.io/).
-
-> [!NOTE]
-> Intersections between geometries are NOT rigorous; the `.intersection()` function will ONLY return the lower order of geometry being compared, and does NOT handle degenerate cases / touching geometries.
-
 ```shell
 pip install sphersgeo
 ```
 
-Planar geometry packages typically classify geometries into points, linestrings (also called polylines), and polygons
-(along with multi-geometry collections: multi-points, multi-linestrings / multi-polylines, and multi-polygons).
-The spherical geometry analogues to these are spherical points, arcstrings, and spherical polygons.
+When working on a flat plane (or in otherwise Euclidean operations), geometries are typically categorized into points, linestrings, and polygons.
+For instance, the popular Python planar geometry package [`shapely`](https://shapely.readthedocs.io/)
+provides [`shapely.Point`](https://shapely.readthedocs.io/en/latest/reference/shapely.Point.html#shapely.Point), [`shapely.LineString`](https://shapely.readthedocs.io/en/latest/reference/shapely.LineString.html#shapely.LineString), and [`shapely.Polygon`](https://shapely.readthedocs.io/en/latest/reference/shapely.Polygon.html#shapely.Polygon),
+along with their respective collections [`shapely.MultiPoint`](https://shapely.readthedocs.io/en/latest/reference/shapely.MultiPoint.html#shapely.MultiPoint), [`shapely.MultiLineString`](https://shapely.readthedocs.io/en/latest/reference/shapely.MultiLineString.html#shapely.MultiLineString), and [`shapely.MultiPolygon`](https://shapely.readthedocs.io/en/latest/reference/shapely.MultiPolygon.html#shapely.MultiPolygon).
 
-| Planar     | Spherical          | Planar Collection | Spherical Collection    |
-| ---------- | ------------------ | ----------------- | ----------------------- |
-| Point      | `SphericalPoint`   | MultiPoint        | `MultiSphericalPoint`   |
-| LineString | `ArcString`        | MultiLineString   | `MultiArcString`        |
-| Polygon    | `SphericalPolygon` | MultiPolygon      | `MultiSphericalPolygon` |
+`sphersgeo` provides _spherical_ geometries:
+
+* `sphersgeo.SphericalPoint`
+* `sphersgeo.ArcString`
+* `sphersgeo.SphericalPolygon`
+
+and their collections:
+
+* `sphersgeo.MultiSphericalPoint`
+* `sphersgeo.MultiArcString`
+* `sphersgeo.MultiSphericalPolygon`
+
+These spherical geometries are analogous to planar points, linestrings, and polygons,
+but exist on the surface of a sphere instead of on a plane.
+
+> [!IMPORTANT]
+> `sphersgeo` is still in development
+> and does not currently implement all the robust functionality provided by
+> planar geometry packages such as [`geo`](https://docs.rs/geo/) or [`shapely`](https://shapely.readthedocs.io/).
 
 ### Sources and Further Reading
 
@@ -46,3 +53,11 @@ The spherical geometry analogues to these are spherical points, arcstrings, and 
 - Klain, D. A. (2019). A probabilistic proof of the spherical excess formula (No. arXiv:1909.04505). arXiv. https://doi.org/10.48550/arXiv.1909.04505
 - [`spherical_geometry`](https://github.com/spacetelescope/spherical_geometry)
 - [`s2geometry`](https://github.com/google/s2geometry)
+
+### Contributing
+
+`sphersgeo` is an open source package written in Python.
+The source code is [available on GitHub](https://github.com/spacetelescope/sphersgeo).
+New contributions and contributors are very welcome!
+
+We strive to provide a welcoming community by abiding with our [code of conduct](../CODE_OF_CONDUCT.md).

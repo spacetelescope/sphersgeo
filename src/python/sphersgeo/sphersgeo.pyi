@@ -23,6 +23,8 @@ __all__ = [
 ]
 
 class Geometry:
+    """common methods and properties for an arbitrary geometry"""
+
     @property
     def vertices(self) -> MultiSphericalPoint: ...
     @property
@@ -60,6 +62,8 @@ class Geometry:
         """well-known text representation of this geometry in degrees"""
 
 class GeometricRelationships:
+    """relationships between geometries"""
+
     def distance(
         self,
         other: AnyGeometryInputs,
@@ -175,6 +179,8 @@ class GeometricRelationships:
         """
 
 class GeometricOperations:
+    """operations that create new geometries"""
+
     @overload
     def intersection(
         self: SphericalPoint | MultiSphericalPoint,
@@ -242,6 +248,8 @@ class GeometricOperations:
         """
 
 class MultiGeometry:
+    """common properties and methods for multi-geometries"""
+    
     @overload
     def parts(self: MultiSphericalPoint) -> list[SphericalPoint]: ...
     @overload
@@ -258,17 +266,11 @@ class MultiGeometry:
         """number of geometries in this collection"""
 
     @overload
-    def __getitem__(
-        self: MultiSphericalPoint, index
-    ) -> SphericalPoint | MultiSphericalPoint | None: ...
+    def __getitem__(self: MultiSphericalPoint, index) -> SphericalPoint | MultiSphericalPoint | None: ...
     @overload
-    def __getitem__(
-        self: MultiArcString, index
-    ) -> ArcString | MultiArcString | None: ...
+    def __getitem__(self: MultiArcString, index) -> ArcString | MultiArcString | None: ...
     @overload
-    def __getitem__(
-        self: MultiSphericalPolygon, index
-    ) -> SphericalPolygon | MultiSphericalPolygon | None: ...
+    def __getitem__(self: MultiSphericalPolygon, index) -> SphericalPolygon | MultiSphericalPolygon | None: ...
     def __getitem__(self, index: int) -> None: ...
     @overload
     def append(self: MultiSphericalPoint, other: SphericalPointInputs): ...
@@ -367,23 +369,25 @@ class SphericalPoint(Geometry, GeometricRelationships, GeometricOperations):
         point: SphericalPointInputs,
     ) -> SphericalPoint:
         """
-        Create a `SphericalPoint` from angular coordinates (longitude, latitude)::
+        Create a `SphericalPoint` from angular coordinates (longitude, latitude):
+        ```python
+        import sphersgeo
 
-            from sphersgeo import SphericalPoint
+        a = sphersgeo.SphericalPoint((60.0, 30.0))
+        b = sphersgeo.SphericalPoint((60.0, 0.0))
+        c = sphersgeo.SphericalPoint((-30.0, -30.0))
+        ```
 
-            a = SphericalPoint((60.0, 30.0))
-            b = SphericalPoint((60.0, 0.0))
-            c = SphericalPoint((-30.0, -30.0))
+        … or Cartesian coordinates (X, Y, Z):
+        ```python
+        import sphersgeo
 
-        … or Cartesian coordinates (X, Y, Z)::
-
-            from sphersgeo import SphericalPoint
-
-            a = SphericalPoint((0.43301270189221946, 0.75, 0.5))
-            b = SphericalPoint((0.5, 0.8660254037844386, 0.0))
-            c = SphericalPoint((0.75, -0.4330127018922193, -0.5))
-            d = SphericalPoint((0.0, 0.0, 1.0))
-            e = SphericalPoint((0.0, 0.0, -1.0))
+        a = sphersgeo.SphericalPoint((0.43301270189221946, 0.75, 0.5))
+        b = sphersgeo.SphericalPoint((0.5, 0.8660254037844386, 0.0))
+        c = sphersgeo.SphericalPoint((0.75, -0.4330127018922193, -0.5))
+        d = sphersgeo.SphericalPoint((0.0, 0.0, 1.0))
+        e = sphersgeo.SphericalPoint((0.0, 0.0, -1.0))
+        ```
         """
 
     @property
@@ -400,26 +404,16 @@ class SphericalPoint(Geometry, GeometricRelationships, GeometricOperations):
 
     def two_arc_angle(self, a: SphericalPointInputs, c: SphericalPointInputs) -> float:
         """
-        given three points on the sphere:
-
-          - `a`
-          - `b` (this point)
-          - `c`
-
-        retrieves the turning angle, in radians, at `b` formed by arcs `ab` and `bc`
+        given three points on the sphere `a`, `b` (this point), and `c`, retrieves the turning angle, in radians, at `b` formed by arcs `ab` and `bc`
         """
 
     def colinear(self, a: SphericalPointInputs, b: SphericalPointInputs) -> bool:
         """whether this point lies on an arc between two other points"""
 
-    def is_clockwise_turn(
-        self, a: SphericalPointInputs, b: SphericalPointInputs
-    ) -> bool:
+    def is_clockwise_turn(self, a: SphericalPointInputs, b: SphericalPointInputs) -> bool:
         """whether the angle formed between this point and two other points is a clockwise turn"""
 
-    def interpolate_points(
-        self, end: SphericalPointInputs, n: int
-    ) -> MultiSphericalPoint:
+    def interpolate_points(self, end: SphericalPointInputs, n: int) -> MultiSphericalPoint:
         """create n number of equally-spaced points on the arc between this point and another point"""
 
     @property
@@ -432,9 +426,7 @@ class SphericalPoint(Geometry, GeometricRelationships, GeometricOperations):
     def vector_dot(self, other: SphericalPointInputs) -> float:
         """dot product of this xyz vector with another xyz vector"""
 
-    def vector_rotate_around(
-        self, other: SphericalPointInputs, theta: float
-    ) -> SphericalPoint:
+    def vector_rotate_around(self, other: SphericalPointInputs, theta: float) -> SphericalPoint:
         """rotate this xyz vector by theta radians around another xyz vector"""
 
     def to(self, other: SphericalPointInputs) -> ArcString:
@@ -456,52 +448,55 @@ class MultiSphericalPoint(Geometry, MultiGeometry, GeometricRelationships, Geome
         points: MultiSphericalPointInputs,
     ) -> MultiSphericalPoint:
         """
-        Create a `MultiSphericalPoint` from a list of `SphericalPoint` s::
+        Create a `MultiSphericalPoint` from a list of [`SphericalPoint`][]s:
+        ```python
+        import sphersgeo
 
-            from sphersgeo import SphericalPoint, MultiSphericalPoint
+        a = sphersgeo.SphericalPoint((60.0, 30.0))
+        b = sphersgeo.SphericalPoint((60.0, 0.0))
+        c = sphersgeo.SphericalPoint((0.75, -0.4330127018922193, -0.5))
 
-            a = SphericalPoint((60.0, 30.0))
-            b = SphericalPoint((60.0, 0.0))
-            c = SphericalPoint((0.75, -0.4330127018922193, -0.5))
+        abc = MultiSphericalPoint([a, b, c])
+        ```
 
-            abc = MultiSphericalPoint([a, b, c])
+        … or from the inputs required to make a list of [`SphericalPoint`][]s:
+        ```python
+        import sphersgeo
 
-        … or from the inputs required to make a list of `SphericalPoint` s::
+        abc = sphersgeo.MultiSphericalPoint(
+            [(60.0, 30.0), (60.0, 0.0), (0.75, -0.4330127018922193, -0.5)]
+        )
+        ```
 
-            from sphersgeo import MultiSphericalPoint
+        … or from a [`numpy.ndarray`][] of shape Nx2 (longitude, latitude) or Nx3 (X, Y, Z):
+        ```python
+        import numpy as np
+        import sphersgeo
 
-            abc = MultiSphericalPoint(
-                [(60.0, 30.0), (60.0, 0.0), (0.75, -0.4330127018922193, -0.5)]
+        abc = sphersgeo.MultiSphericalPoint(np.array([(60.0, 30.0), (60.0, 0.0), (-30.0, -30.0)]))
+        abc = sphersgeo.MultiSphericalPoint(
+            np.array(
+                [
+                    (0.43301270189221946, 0.75, 0.5),
+                    (0.5, 0.8660254037844386, 0.0),
+                    (0.75, -0.4330127018922193, -0.5),
+                ]
             )
-
-        … or from a `numpy.ndarray` of shape Nx2 (longitude, latitude) or Nx3 (X, Y, Z)::
-
-            import numpy as np
-            from sphersgeo import MultiSphericalPoint
-
-            abc = MultiSphericalPoint(np.array([(60.0, 30.0), (60.0, 0.0), (-30.0, -30.0)]))
-            abc = MultiSphericalPoint(
-                np.array(
-                    [
-                        (0.43301270189221946, 0.75, 0.5),
-                        (0.5, 0.8660254037844386, 0.0),
-                        (0.75, -0.4330127018922193, -0.5),
-                    ]
-                )
-            )
+        )
+        ```
         """
 
     @property
     def xyzs(
         self,
     ) -> np.ndarray[tuple[Any, np.typing.Literal[3]], np.dtype[np.float64]]:
-        """coordinates of these points as X, Y, and Z (Nx3 `numpy.ndarray`)"""
+        """coordinates of these points as X, Y, and Z (Nx3 [`numpy.ndarray`][])"""
 
     @property
     def lonlats(
         self,
     ) -> np.ndarray[tuple[Any, np.typing.Literal[2]], np.dtype[np.float64]]:
-        """coordinates of these points as longitude and latitude (Nx2 `numpy.ndarray`)"""
+        """coordinates of these points as longitude and latitude (Nx2 [`numpy.ndarray`][])"""
 
     def nearest(self, other: SphericalPointInputs) -> tuple[SphericalPoint, float]:
         """retrieve the nearest of these points to the given point, along with the normalized 3D Cartesian distance to that point across the unit sphere"""
@@ -531,24 +526,26 @@ class ArcString(Geometry, GeometricRelationships, GeometricOperations):
         closed: bool = False,
     ) -> ArcString:
         """
-        Create an `ArcString` from a `MultiSphericalPoint`::
+        Create an `ArcString` from a [`MultiSphericalPoint`][]:
+        ```python
+        import sphersgeo
 
-            from sphersgeo import ArcString, MultiSphericalPoint
+        abc = sphersgeo.ArcString(
+            sphersgeo.MultiSphericalPoint([(60.0, 0.0), (60.0, 30.0), (-30.0, -30.0)]), closed=True
+        )
+        ```
 
-            abc = ArcString(
-                MultiSphericalPoint([(60.0, 0.0), (60.0, 30.0), (-30.0, -30.0)]), closed=True
-            )
+        … or from the inputs required to make a [`MultiSphericalPoint`][]:
+        ```python
+        import sphersgeo
 
-        … or from the inputs required to make a `MultiSphericalPoint`::
-
-            from sphersgeo import ArcString
-
-            de = ArcString(
-                [
-                    (0.0, 0.0, 1.0),
-                    (0.0, 0.0, -1.0),
-                ]
-            )
+        de = sphersgeo.ArcString(
+            [
+                (0.0, 0.0, 1.0),
+                (0.0, 0.0, -1.0),
+            ]
+        )
+        ```
         """
 
     @property
@@ -600,14 +597,14 @@ class MultiArcString(Geometry, MultiGeometry, GeometricRelationships, GeometricO
         arcstrings: MultiArcStringInputs,
     ) -> MultiArcString:
         """
-        Create a `MultiArcString` from a list of `ArcString` s::
+        Create a `MultiArcString` from a list of [`ArcString`][]s:
+        ```
+        import sphersgeo
 
-            from sphersgeo import ArcString, MultiArcString
-
-            abc = ArcString([(60.0, 0.0), (60.0, 30.0), (-30.0, -30.0)], closed=True)
-            de = ArcString([(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)])
-            abc_de = MultiArcString([abc, de])
-
+        abc = sphersgeo.ArcString([(60.0, 0.0), (60.0, 30.0), (-30.0, -30.0)], closed=True)
+        de = sphersgeo.ArcString([(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)])
+        abc_de = sphersgeo.MultiArcString([abc, de])
+        ```
         """
 
     @property
@@ -618,14 +615,17 @@ class MultiArcString(Geometry, MultiGeometry, GeometricRelationships, GeometricO
 
 class SphericalPolygon(Geometry, GeometricRelationships, GeometricOperations):
     """
-    polygon on the sphere, represented by a **counterclockwise** `ArcString` (assumed to be closed) to form the boundary, and a `SphericalPoint` guaranteed to be inside the polygon (inferred if not provided)
+    polygon on the sphere, represented by a **counterclockwise** [`ArcString`][] (assumed to be closed) to form the boundary, and a [`SphericalPoint`][] guaranteed to be inside the polygon (inferred if not provided)
 
-    .. attention::
+    !!! attention
+    
         The inside of a `SphericalPolygon` is **always** assumed to be the area **to the left of the boundary**.
         Thus, passing a clockwise boundary will make the "inside" of the polygon
         the **entire surface area of the sphere sans the area enclosed by the boundary**.
 
-    .. attention:: `SphericalPolygon` s in `sphersgeo` do NOT have holes.
+    !!! attention
+
+        `SphericalPolygon`s in `sphersgeo` do NOT have holes.
     """
 
     def __init__(
@@ -633,23 +633,25 @@ class SphericalPolygon(Geometry, GeometricRelationships, GeometricOperations):
         polygon: SphericalPolygonInputs,
     ) -> SphericalPolygon:
         """
-        Create a `SphericalPolygon` from an `ArcString`::
+        Create a `SphericalPolygon` from an [`ArcString`][]:
+        ```python
+        import sphersgeo
 
-            from sphersgeo import ArcString, SphericalPolygon
+        abc = sphersgeo.SphericalPolygon(sphersgeo.ArcString([(60.0, 0.0), (60.0, 30.0), (-30.0, -30.0)]))
+        ```
 
-            abc = SphericalPolygon(ArcString([(60.0, 0.0), (60.0, 30.0), (-30.0, -30.0)]))
+        … or from the inputs required to make an [`ArcString`][]:
+        ```python
+        import sphersgeo
 
-        … or from the inputs required to make an `ArcString`::
-
-            from sphersgeo import SphericalPolygon
-
-            abc = SphericalPolygon(
-                [
-                    (0.43301270189221946, 0.75, 0.5),
-                    (0.5, 0.8660254037844386, 0.0),
-                    (0.75, -0.4330127018922193, -0.5),
-                ]
-            )
+        abc = sphersgeo.SphericalPolygon(
+            [
+                (0.43301270189221946, 0.75, 0.5),
+                (0.5, 0.8660254037844386, 0.0),
+                (0.75, -0.4330127018922193, -0.5),
+            ]
+        )
+        ```
         """
 
     @classmethod
@@ -677,47 +679,49 @@ class MultiSphericalPolygon(Geometry, MultiGeometry, GeometricRelationships, Geo
 
     def __init__(self, polygons: MultiSphericalPolygonInputs) -> MultiSphericalPolygon:
         """
-        Create a `MultiSphericalPolygon` from a list of `SphericalPolygon` s::
+        Create a `MultiSphericalPolygon` from a list of [`SphericalPolygon`][]s:
+        ```python
+        import sphersgeo
 
-            from sphersgeo import SphericalPolygon, MultiSphericalPolygon
-
-            abc_def = MultiSphericalPolygon(
-                [
-                    SphericalPolygon(
-                        [
-                            (0.43301270189221946, 0.75, 0.5),
-                            (0.5, 0.8660254037844386, 0.0),
-                            (0.75, -0.4330127018922193, -0.5),
-                        ]
-                    ),
-                    SphericalPolygon(
-                        [
-                            (0.0, 0.0, 1.0),
-                            (0.0, 0.0, -1.0),
-                            (1.0, 1.0, 0.0),
-                        ]
-                    ),
-                ]
-            )
-
-        … or from the inputs required to make a list of `SphericalPolygon` s::
-
-            from sphersgeo import MultiSphericalPolygon
-
-            abc_def = MultiSphericalPolygon(
-                [
+        abc_def = sphersgeo.MultiSphericalPolygon(
+            [
+                sphersgeo.SphericalPolygon(
                     [
                         (0.43301270189221946, 0.75, 0.5),
                         (0.5, 0.8660254037844386, 0.0),
                         (0.75, -0.4330127018922193, -0.5),
-                    ],
+                    ]
+                ),
+                sphersgeo.SphericalPolygon(
                     [
                         (0.0, 0.0, 1.0),
                         (0.0, 0.0, -1.0),
                         (1.0, 1.0, 0.0),
-                    ],
-                ]
-            )
+                    ]
+                ),
+            ]
+        )
+        ```
+
+        … or from the inputs required to make a list of [`SphericalPolygon`][]s:
+        ```python
+        import sphersgeo
+
+        abc_def = sphersgeo.MultiSphericalPolygon(
+            [
+                [
+                    (0.43301270189221946, 0.75, 0.5),
+                    (0.5, 0.8660254037844386, 0.0),
+                    (0.75, -0.4330127018922193, -0.5),
+                ],
+                [
+                    (0.0, 0.0, 1.0),
+                    (0.0, 0.0, -1.0),
+                    (1.0, 1.0, 0.0),
+                ],
+            ]
+        )
+        ```
         """
 
     @property
@@ -727,4 +731,15 @@ class MultiSphericalPolygon(Geometry, MultiGeometry, GeometricRelationships, Geo
     def __eq__(self, other) -> bool: ...
 
 def from_wkt(wkt: str) -> AnyGeometry:
-    """construct geometry from well-known text representation"""
+    """
+    construct geometry from well-known text representation
+
+    ```python
+    import sphersgeo
+
+    northpole = sphersgeo.from_wkt("POINT (0 90)")
+    arc1 = sphersgeo.from_wkt("LINESTRING (0 90, 0 -90, 45 0, 315 0, 0 90)")
+    points1 = sphersgeo.from_wkt("MULTIPOINT (20.0 5.0, 25.0 5.0, 25.0 10.0, 20.0 10.0)")
+    triangle1 = sphersgeo.from_wkt("POLYGON ((90 0, 0 45, 0 -45))")
+    ```
+    """

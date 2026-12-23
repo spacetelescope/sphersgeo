@@ -766,7 +766,7 @@ mod py_sphersgeo {
         }
 
         fn __repr__(&self) -> String {
-            format!("SphericalPoint({:?})", self.xyzs)
+            self.to_string()
         }
     }
 

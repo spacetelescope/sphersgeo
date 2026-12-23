@@ -12,10 +12,13 @@ build:
       - git fetch --unshallow || true
       - git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*' || true
       - git fetch --all --tags || true
-    pre_install:
-      - git update-index --assume-unchanged docs/conf.py
-    pre_build:
-      - git describe --exact-match || towncrier build --keep
+    build:
+      html:
+        - zensical build
+    post_build:
+      # Copy the built site into the directory Read the Docs publishes.
+      - mkdir -p $READTHEDOCS_OUTPUT/html/
+      - cp --recursive site/* $READTHEDOCS_OUTPUT/html/
 
 python:
   install:
@@ -24,12 +27,3 @@ python:
       command: sync
       groups:
         - docs
-
-sphinx:
-  builder: html
-  configuration: docs/conf.py
-  fail_on_warning: false
-
-formats:
-  - htmlzip
-  - pdf

@@ -1,0 +1,170 @@
+[project]
+site_url = "https://sphersgeo.readthedocs.io"
+site_name = "sphersgeo"
+
+copyright = "&copy; 2026 Space Telescope Science Institute"
+
+repo_url = "https://github.com/spacetelescope/sphersgeo"
+repo_name = "spacetelescope/sphersgeo"
+# edit_uri = "edit/main/docs/"
+
+nav = [{ "Home" = "index.md" }, {"How to..." = [{"...create a geometry from..." = [{"...numerical data." = "python/howto/from_numbers.md"}, {"...a well-known text string." = "python/howto/from_wkt.md"}]}]}, { "Python API" = [{ "Spherical Points" = "python/api/sphericalpoint.md" }, { "Arc Strings" = "python/api/arcstring.md" }, { "Spherical Polygons" = "python/api/sphericalpolygon.md" }] }, { "Changelog" = "changelog.md" }]
+
+extra_css = ["style/mkdocstrings.css"]
+
+[project.validation]
+omitted_files = "warn"
+absolute_links = "relative_to_docs"
+unrecognized_links = "warn"
+anchors = "warn"
+
+[project.theme]
+# variant = "classic"
+# custom_dir = "overrides"
+# favicon = "images/favicon.png"
+language = "en"
+features = [
+  "announce.dismiss",
+  # "content.action.edit",
+  # "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "header.autohide",
+  # "navigation.expand",
+  # "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.preview",
+  # "navigation.instant.prefetch",
+  # "navigation.instant.progress",
+  "navigation.path",
+  # "navigation.prune",
+  "navigation.sections",
+  "navigation.tabs",
+  # "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+  # "toc.integrate",
+]
+
+logo = "https://github.com/spacetelescope/branding/blob/3a35d7b0e8c6bc7f5e161c3456c97c0a69b6833e/stsci_symbol_pantone279.svg?raw=true"
+
+# [project.theme.icon]
+# logo = "lucide/smile"
+
+# [project.theme.font]
+# text = "Inter"
+# code = "Jetbrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+# [[project.extra.social]]
+# icon = "fontawesome/brands/github"
+# link = "https://github.com/user/repo"
+
+# [[project.extra.social]]
+# icon = "fontawesome/brands/mastodon"
+# link = "https://fosstodon.org/@user"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+# pymdownx.snippets.base_path = "includes"
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
+pymdownx.snippets = { "base_path" = ["README.md", "CHANGES.md", "CODE_OF_CONDUCT.md", "docs/"] }
+
+[project.plugins.mkdocstrings]
+default_handler = "python"
+enable_inventory = true
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src/python/sphersgeo"]
+inventories = ["https://docs.python.org/3/objects.inv", "https://numpy.org/doc/stable/objects.inv", "https://shapely.readthedocs.io/en/latest/objects.inv", "https://docs.astropy.org/en/stable/objects.inv"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+show_source = false
+docstring_style = "sphinx"
+# find_stubs_package = true
+extensions = [
+  # Resolve generic typevars in subclasses
+  "griffe_generics",
+  # Copy docstrings from parent class for classes/methods without docstrings
+  "griffe_inherited_docstrings"
+]
+filters = "public"
+inherited_members = true
+show_if_no_docstring = true
+members_order = "source"
+allow_inspection = true
+show_bases = false
+show_root_heading = true
+# separate_signature = true
+show_signature_annotations = true
+show_signature_type_parameters = true
+signature_crossrefs = true
+show_symbol_type_heading = true
+show_symbol_type_toc = true
+scoped_crossrefs = true
+merge_init_into_class = true
+
+[project.plugins.mkdocstrings.handlers.python.options.summary]
+modules = true
+attributes = true
+functions = true
+classes = true
+type_aliases = true
+
+[project.plugins.autorefs]
+
+[project.plugins.macros]
+module_name = "docs/macros/towncrier"
+
+[project.plugins.minify]
+minify_html = true

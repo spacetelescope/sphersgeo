@@ -19,7 +19,7 @@ dynamic = [
 
 [dependency-groups]
 contrib = ["nox", "pyrefly", "ruff"]
-docs = ["furo", "sphinx", "sphinx-autoapi", "sphinx_inline_tabs", "towncrier"]
+docs = ["griffe-generics", "griffe-inherited-docstrings", "towncrier", "zensical", "mkdocstrings[python]"]
 test = ["coverage", "gwcs", "pytest>=9", "pytest-helpers-namespace"]
 
 [build-system]
@@ -32,4 +32,5 @@ test-command = "python -c 'from sphersgeo import SphericalPoint, MultiSphericalP
 
 [tool.maturin]
 features = ["pyo3/extension-module", "py"]
+module-name = "sphersgeo._core"
 python-source = "src/python/"
