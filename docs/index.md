@@ -19,6 +19,8 @@
     cargo add --git https://github.com/spacetelescope/sphersgeo
     ```
 
+### Overview
+
 When working on a flat plane (or in otherwise Euclidean operations), geometries are typically categorized into points, linestrings, and polygons.
 For instance, the popular Python planar geometry package [`shapely`](https://shapely.readthedocs.io/)
 provides [`shapely.Point`][], [`shapely.LineString`][], and [`shapely.Polygon`][],
