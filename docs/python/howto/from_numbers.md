@@ -26,7 +26,7 @@ You may also use a [`numpy.ndarray`][]:
 >>> import sphersgeo
 >>> import numpy as np
 
->>> sphersgeo.SphericalPoint(np.array((1.0 1.0 0.0)))
+>>> sphersgeo.SphericalPoint(np.array((1.0, 1.0, 0.0)))
 SphericalPoint([0.7071067811865475, 0.7071067811865475, 0.0])
 ```
 
