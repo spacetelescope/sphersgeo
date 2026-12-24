@@ -3,7 +3,7 @@ from typing import Any, TypeAlias
 import numpy as np
 
 import sphersgeo
-from sphersgeo.sphersgeo import (
+from sphersgeo.__core import (
     ArcString,
     GeometryCollection,
     MultiArcString,
