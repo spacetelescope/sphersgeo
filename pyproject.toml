@@ -32,5 +32,5 @@ test-command = "python -c 'from sphersgeo import SphericalPoint, MultiSphericalP
 
 [tool.maturin]
 features = ["pyo3/extension-module", "py"]
-module-name = "sphersgeo._core"
+module-name = "sphersgeo.sphersgeo"
 python-source = "src/python/"

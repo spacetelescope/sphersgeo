@@ -3,8 +3,7 @@ from typing import Any, TypeAlias
 import numpy as np
 
 import sphersgeo
-
-from .sphersgeo import (
+from sphersgeo.sphersgeo import (
     ArcString,
     GeometryCollection,
     MultiArcString,
@@ -16,12 +15,7 @@ from .sphersgeo import (
 )
 
 AnyGeometry: TypeAlias = (  # noqa: UP040
-    SphericalPoint
-    | MultiSphericalPoint
-    | ArcString
-    | MultiArcString
-    | SphericalPolygon
-    | MultiSphericalPolygon
+    SphericalPoint | MultiSphericalPoint | ArcString | MultiArcString | SphericalPolygon | MultiSphericalPolygon
 )
 
 SphericalPointInputs: TypeAlias = (  # noqa: UP040
@@ -47,10 +41,7 @@ ArcStringInputs: TypeAlias = MultiSphericalPointInputs | ArcString  # noqa: UP04
 MultiArcStringInputs: TypeAlias = list[ArcStringInputs] | str | MultiArcString  # noqa: UP040
 
 SphericalPolygonInputs: TypeAlias = (  # noqa: UP040
-    ArcStringInputs
-    | tuple[ArcStringInputs, SphericalPointInputs]
-    | str
-    | SphericalPolygon
+    ArcStringInputs | tuple[ArcStringInputs, SphericalPointInputs] | str | SphericalPolygon
 )
 
 MultiSphericalPolygonInputs: TypeAlias = (  # noqa: UP040
@@ -67,9 +58,7 @@ AnyGeometryInputs: TypeAlias = (  # noqa: UP040
 )
 
 MultiGeometry: TypeAlias = (  # noqa: UP040
-    sphersgeo.MultiSphericalPoint
-    | sphersgeo.MultiArcString
-    | sphersgeo.MultiSphericalPolygon
+    sphersgeo.MultiSphericalPoint | sphersgeo.MultiArcString | sphersgeo.MultiSphericalPolygon
 )
 
 
