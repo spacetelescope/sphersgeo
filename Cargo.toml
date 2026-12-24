@@ -7,6 +7,7 @@ edition = "2024"
 description = "object-oriented spherical geometry"
 readme = "README.md"
 repository = "https://github.com/spacetelescope/sphersgeo"
+documentation = "https://sphersgeo.readthedocs.io"
 license-file = "LICENSE.txt"
 
 [features]
