@@ -2,6 +2,19 @@
 
 <!-- towncrier release notes start -->
 
+## 0.2.4 (2026-12-24)
+
+### Documentation Changes
+
+- switch docs to Zensical / mkdocs ([#34](https://github.com/asdf-format/asdf/issues/34))
+
+## 0.2.3 (2026-12-17)
+
+### Documentation Changes
+
+- fix docs build ([#27](https://github.com/spacetelescope/sphersgeo/pull/27))
+- Fix install command for Rust ([#28](https://github.com/spacetelescope/sphersgeo/pull/28))
+
 ## 0.2.2 (2026-09-08)
 
 ### Fixes
