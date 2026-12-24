@@ -1,10 +1,14 @@
 # How to create a geometry from numerical data.
 
-Geometries in `sphersgeo` store their vertices as
-normalized 3-dimensional Cartesian points on the unit sphere in 64-bit floats.
-When constructing a geometry, you can input either
-3-dimensional Cartesian points (will be normalized to the unit sphere if not already)
-or angular coordinates (longitude and latitude).
+Vertices in `sphersgeo` geometries are stored internally as
+X, Y, Z points of [`std::f64`](https://doc.rust-lang.org/std/primitive.f64.html) floats
+representing normalized 3-dimensional Cartesian vectors on the unit sphere.
+When constructing a geometry, you must provide, for each vertex,
+a pair of angular coordinates (longitude and latitude)
+**OR**
+a sequence of 3 Cartesian coordinates (X, Y, Z) 
+**OR**
+an existing [`sphersgeo.SphericalPoint`][] object.
 
 ## Points
 
@@ -70,7 +74,27 @@ Thus, any input that creates a [`sphersgeo.MultiSphericalPoint`][] will also wor
 >>> import sphersgeo
 
 >>> sphersgeo.ArcString([(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)])
-ArcString([[0.0, 0.0, 1.0], [0.0, 0.0, -1.0]])
+ArcString([[0.0, 0.0, 1.0], [0.0, 0.0, -1.0]], closed=False)
+```
+
+To treat the arcstring as **closed**
+(the last and first points are also connected),
+either set `closed=True` or simply repeat the first point:
+
+```pycon
+>>> import sphersgeo
+
+>>> a = sphersgeo.ArcString([(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)])
+>>> a.closed
+False
+
+>>> a = sphersgeo.ArcString([(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)], closed=True)
+>>> a.closed
+True
+
+>>> a = sphersgeo.ArcString([(0.0, 0.0, 1.0), (0.0, 0.0, -1.0), (0.0, 0.0, 1.0)])
+>>> a.closed
+True
 ```
 
 ## Polygons

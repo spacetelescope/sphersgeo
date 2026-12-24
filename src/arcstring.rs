@@ -646,7 +646,11 @@ impl PartialEq for ArcString {
 
 impl Display for ArcString {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "ArcString({:?})", self.points.xyzs)
+        write!(
+            f,
+            "ArcString({:?}, closed={:?})",
+            self.points.xyzs, self.closed
+        )
     }
 }
 
