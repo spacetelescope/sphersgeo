@@ -8,7 +8,7 @@ repo_url = "https://github.com/spacetelescope/sphersgeo"
 repo_name = "spacetelescope/sphersgeo"
 # edit_uri = "edit/main/docs/"
 
-nav = [{ "Home" = "index.md" }, {"How to..." = [{"...create a geometry from..." = [{"...numerical data." = "python/howto/from_numbers.md"}, {"...a well-known text string." = "python/howto/from_wkt.md"}]}]}, { "Python API" = [{ "Spherical Points" = "python/api/sphericalpoint.md" }, { "Arc Strings" = "python/api/arcstring.md" }, { "Spherical Polygons" = "python/api/sphericalpolygon.md" }] }, { "Changelog" = "changelog.md" }]
+nav = [{ "Home" = "index.md" }, { "How to..." = [{ "...create a geometry from..." = [{ "...numerical data." = "python/howto/from_numbers.md" }, { "...a well-known text string." = "python/howto/from_wkt.md" }] }] }, { "Python API" = [{ "Spherical Points" = "python/api/sphericalpoint.md" }, { "Arc Strings" = "python/api/arcstring.md" }, { "Spherical Polygons" = "python/api/sphericalpolygon.md" }] }, { "Changelog" = "changelog.md" }]
 
 extra_css = ["style/mkdocstrings.css"]
 
@@ -126,7 +126,7 @@ enable_inventory = true
 
 [project.plugins.mkdocstrings.handlers.python]
 paths = ["src/python/sphersgeo"]
-inventories = ["https://docs.python.org/3/objects.inv", "https://numpy.org/doc/stable/objects.inv", "https://shapely.readthedocs.io/en/latest/objects.inv", "https://docs.astropy.org/en/stable/objects.inv"]
+inventories = ["https://docs.python.org/3/objects.inv", "https://numpy.org/doc/stable/objects.inv", "https://shapely.readthedocs.io/en/latest/objects.inv", "https://gwcs.readthedocs.io/en/latest/objects.inv", "https://docs.astropy.org/en/stable/objects.inv"]
 
 [project.plugins.mkdocstrings.handlers.python.options]
 show_source = false

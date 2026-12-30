@@ -186,8 +186,8 @@ def test_from_wcs(test_point, rotation, bounding_box, pixel_shape):
     import astropy.coordinates as coord
     import astropy.modeling.models as amm
     import astropy.units as u
+    import sphersgeo
     from gwcs import WCS, coordinate_frames
-    from sphersgeo.from_wcs import polygon_from_wcs
 
     transform = (amm.Shift(-2048) & amm.Shift(-2048)) | (
         amm.Scale(0.11 / 3600.0) & amm.Scale(0.11 / 3600.0)
@@ -207,10 +207,10 @@ def test_from_wcs(test_point, rotation, bounding_box, pixel_shape):
     if bounding_box is not None:
         wcsobj.bounding_box = bounding_box
 
-    polygon = polygon_from_wcs(wcsobj)
+    footprint = sphersgeo.footprint_from_wcs(wcsobj)
 
-    assert polygon.area > 0
-    assert polygon.contains(sphersgeo.SphericalPoint(test_point))
+    assert footprint.area > 0
+    assert footprint.contains(sphersgeo.SphericalPoint(test_point))
 
 
 @pytest.mark.parametrize(

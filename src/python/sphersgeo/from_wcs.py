@@ -1,43 +1,59 @@
 import numpy as np
 
-from sphersgeo import SphericalPolygon
+import sphersgeo
 
-__all__ = ["polygon_from_wcs"]
+__all__ = ["footprint_from_wcs"]
 
 
-def polygon_from_wcs(wcs, steps: int | None = None) -> SphericalPolygon:
+def footprint_from_wcs(wcs, steps: int | None = None) -> sphersgeo.SphericalPolygon:
     """
-    Infer the image footprint of a world coordinate system (WCS) from `wcs.array_shape` (and its intersection with `wcs.bounding_box`, if available).
+    Retrieve image footprint from a world coordinate system (WCS) that has `.bounding_box` and / or `.array_shape` set.
 
-    Requires `astropy` to be installed.
+    ```pycon
+    >>> import astropy.coordinates as coord
+    >>> import astropy.modeling.models as amm
+    >>> import astropy.units as u
+    >>> import sphersgeo
+    >>> from gwcs import WCS, coordinate_frames
 
-    Parameters
-    ----------
-    wcs: `astropy.wcs.WCS` | `astropy.io.fits.Header` | `gwcs.WCS` | str :
-        any WCS object that implements the common WCS API
-    steps: int :
-        The number of edges along each side of the footprint.
-        More than 1 step captures WCS distortion along the edges.
-        (Default value = 1)
+    >>> transform = (amm.Shift(-2048) & amm.Shift(-2048)) | (amm.Scale(0.11 / 3600.0) & amm.Scale(0.11 / 3600.0) | amm.Rotation2D(0) | amm.Pix2Sky_TAN() | amm.RotateNative2Celestial(0, 60, 180.0))
+    >>> detector_frame = coordinate_frames.Frame2D(name="detector", axes_names=("x", "y"), unit=(u.pix, u.pix))
+    >>> sky_frame = coordinate_frames.CelestialFrame(reference_frame=coord.ICRS(), name="icrs", unit=(u.deg, u.deg))
+    >>> wcsobj = WCS([(detector_frame, transform), (sky_frame, None)])
 
-    Returns
-    -------
-    `sphersgeo.SphericalPolygon`
+    >>> sphersgeo.footprint_from_wcs(wcsobj)
+    ValueError: Unable to infer footprint from WCS: the WCS object must have `.bounding_box` and / or `.array_shape` set to a value other than `None`.
 
+    >>> wcsobj.bounding_box = ((-0.5, 4096 - 0.5), (-0.5, 4096 - 0.5))
+    >>> sphersgeo.footprint_from_wcs(wcsobj).vertices.lonlats
+    array([[3.59875051e+02, 5.99373479e+01],
+           [1.24888489e-01, 5.99373480e+01],
+           [1.25361893e-01, 6.00625032e+01],
+           [3.59874577e+02, 6.00625031e+01]])
+
+    >>> wcsobj.array_shape = (1000, 1000)
+    >>> sphersgeo.footprint_from_wcs(wcsobj).vertices.lonlats
+    array([[359.87505052,  59.9373479 ],
+           [359.93604604,  59.93739149],
+           [359.93598702,  59.96794701],
+           [359.87493521,  59.96790336]])
+    ```
+
+    :param wcs: any WCS object that implements [`astropy.wcs.wcsapi.BaseHighLevelWCS`][]
+    :type wcs: astropy.wcs.wcsapi.BaseHighLevelWCS
+    :param steps: number of edges to create along each side of the footprint. Defaults to 1 edge; use higher values to capture distortion. Cannot be higher than the image pixel height or width.
+    :returns: image footprint defined by the WCS
+    :raises ValueError: if input WCS has neither `.bounding_box` nor `.array_shape` set
     """
-    if steps is None:
-        steps = 1
 
-    import astropy
+    # check if input is an Astropy FITS header object
+    if hasattr(wcs, "cards") or isinstance(wcs, str):
+        import astropy
 
-    if isinstance(wcs, astropy.io.fits.Header | str):
         wcs = astropy.wcs.WCS(wcs)
 
     if (bbox_attr := getattr(wcs, "bounding_box", None)) is not None:
-        if isinstance(bbox_attr, astropy.modeling.bounding_box.ModelBoundingBox):
-            bbox = bbox_attr.bounding_box(order="F")
-        else:
-            bbox = tuple(bbox_attr)
+        bbox = bbox_attr.bounding_box(order="F") if hasattr(bbox_attr, "bounding_box") else tuple(bbox_attr)
 
         xmin, xmax = bbox[0]
         ymin, ymax = bbox[1]
@@ -52,22 +68,19 @@ def polygon_from_wcs(wcs, steps: int | None = None) -> SphericalPolygon:
             ymin = max(ymin, -0.5)
             xmax = min(xmax, shape[1] - 0.5)
             ymax = min(ymax, shape[0] - 0.5)
-
     elif (shape := getattr(wcs, "array_shape", None)) is not None:
         height, width = shape
         xmin = ymin = -0.5
         xmax = width - 0.5
         ymax = height - 0.5
-
     else:
         raise ValueError(
             "Unable to infer footprint from WCS: the WCS object must have "
-            "either a 'bounding_box' or an 'array_shape' property set."
+            "`.bounding_box` and / or `.array_shape` set to a value other than `None`."
         )
 
-    # constrain number of vertices to the maximum number
-    # of pixels on an edge:
-    steps = max(1, min(int(steps), int(width), int(height)))
+    # constrain number of vertices to the maximum number of pixels on an edge
+    steps = max(1, min(int(steps), int(width), int(height))) if steps is not None else 1
 
     # build a list of pixel indices that represent
     # equally-spaced edge vertices:
@@ -113,7 +126,7 @@ def polygon_from_wcs(wcs, steps: int | None = None) -> SphericalPolygon:
             wcs.bounding_box = bbox_attr
 
     # pass the sky coordinates to a new polygon object as degrees
-    return SphericalPolygon(
+    return sphersgeo.SphericalPolygon(
         (
             np.stack([vertex_skycoords.ra.degree, vertex_skycoords.dec.degree], axis=1),
             center,
