@@ -2,8 +2,7 @@ from typing import Any, TypeAlias
 
 import numpy as np
 
-import sphersgeo
-from sphersgeo.__core import (
+from .__core import (
     ArcString,
     GeometryCollection,
     MultiArcString,
@@ -13,7 +12,28 @@ from sphersgeo.__core import (
     SphericalPolygon,
     from_wkt,
 )
-from sphersgeo.from_wcs import footprint_from_wcs
+from .from_wcs import footprint_from_wcs
+
+__all__ = [
+    "AnyGeometry",
+    "AnyGeometryInputs",
+    "ArcString",
+    "ArcStringInputs",
+    "GeometryCollection",
+    "MultiArcString",
+    "MultiArcStringInputs",
+    "MultiGeometry",
+    "MultiSphericalPoint",
+    "MultiSphericalPointInputs",
+    "MultiSphericalPolygon",
+    "MultiSphericalPolygonInputs",
+    "SphericalPoint",
+    "SphericalPointInputs",
+    "SphericalPolygon",
+    "SphericalPolygonInputs",
+    "footprint_from_wcs",
+    "from_wkt",
+]
 
 AnyGeometry: TypeAlias = (  # noqa: UP040
     SphericalPoint | MultiSphericalPoint | ArcString | MultiArcString | SphericalPolygon | MultiSphericalPolygon
@@ -59,31 +79,5 @@ AnyGeometryInputs: TypeAlias = (  # noqa: UP040
 )
 
 MultiGeometry: TypeAlias = (  # noqa: UP040
-    sphersgeo.MultiSphericalPoint | sphersgeo.MultiArcString | sphersgeo.MultiSphericalPolygon
+    MultiSphericalPoint | MultiArcString | MultiSphericalPolygon
 )
-
-
-__all__ = [
-    "AnyGeometry",
-    "AnyGeometryInputs",
-    "ArcString",
-    "ArcStringInputs",
-    "GeometryCollection",
-    "MultiArcString",
-    "MultiArcStringInputs",
-    "MultiGeometry",
-    "MultiSphericalPoint",
-    "MultiSphericalPointInputs",
-    "MultiSphericalPolygon",
-    "MultiSphericalPolygonInputs",
-    "SphericalPoint",
-    "SphericalPointInputs",
-    "SphericalPolygon",
-    "SphericalPolygonInputs",
-    "footprint_from_wcs",
-    "from_wkt",
-]
-
-__doc__ = sphersgeo.__doc__
-if hasattr(sphersgeo, "__all__"):
-    __all__ = sphersgeo.__all__

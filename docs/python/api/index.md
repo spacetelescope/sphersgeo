@@ -17,3 +17,17 @@ If you have a well-known text (WKT) string, you can turn it into a geometry
 with [`sphersgeo.from_wkt`][]:
 
 ::: sphersgeo.from_wkt
+
+## Geometry Inputs
+
+::: sphersgeo.SphericalPointInputs
+::: sphersgeo.MultiSphericalPointInputs
+::: sphersgeo.ArcStringInputs
+::: sphersgeo.MultiArcStringInputs
+::: sphersgeo.SphericalPolygonInputs
+::: sphersgeo.MultiSphericalPolygonInputs
+
+## Geometry Collection
+
+::: sphersgeo.AnyGeometry
+::: sphersgeo.GeometryCollection

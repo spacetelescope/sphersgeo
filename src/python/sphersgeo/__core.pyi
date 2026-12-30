@@ -13,15 +13,6 @@ from sphersgeo import (
     SphericalPolygonInputs,
 )
 
-__all__ = [
-    "ArcString",
-    "MultiArcString",
-    "MultiSphericalPoint",
-    "MultiSphericalPolygon",
-    "SphericalPoint",
-    "SphericalPolygon",
-]
-
 class Geometry:
     """common methods and properties for an arbitrary geometry"""
 
@@ -77,8 +68,8 @@ class GeometricRelationships:
         """
         Whether this and the other geometry's interiors are identical and the geometry types are the same.
 
-        For further explanation of Equals see `ArcGIS Equals <https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#equals>`_
-        or Shapely's `object.equals`.
+        For further explanation of Equals see [ArcGIS Equals](https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#equals)
+        or Shapely's [`object.equals`][].
         """
 
     def covers(
@@ -99,8 +90,8 @@ class GeometricRelationships:
 
         Contains is the inverse of Within.
 
-        For further explanation of Contains see `ArcGIS Contains <https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#contains>`_
-        or Shapely's `object.contains`.
+        For further explanation of Contains see [ArcGIS Contains](https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#contains)
+        or Shapely's [`object.contains`][].
         """
 
     def within(
@@ -112,8 +103,8 @@ class GeometricRelationships:
 
         Within is the inverse of Contains.
 
-        For further explanation of Contains see `ArcGIS Contains <https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#contains>`_
-        or Shapely's `object.contains`.
+        For further explanation of Contains see [ArcGIS Contains](https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#contains)
+        or Shapely's [`object.contains`][].
         """
 
     def crosses(
@@ -126,8 +117,8 @@ class GeometricRelationships:
         Two arcstrings cross if they meet at point(s) only, and at least one of the shared points is internal to both arcstrings.
         An arcstring and polygon cross if they share an arcstring on the interior of the polygon, which is NOT equal to the entire arcstring.
 
-        For further explanation of Crosses see `ArcGIS Crosses <https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#crosses>`_
-        or Shapely's `object.crosses`.
+        For further explanation of Crosses see [ArcGIS Crosses](https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#crosses)
+        or Shapely's [`object.crosses`][].
         """
 
     def touches(
@@ -137,8 +128,8 @@ class GeometricRelationships:
         """
         Whether this and the other geometry share any vertices but do not overlap.
 
-        For further explanation of Touches see `ArcGIS Touches <https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#touches>`_
-        or Shapely's `object.touches`.
+        For further explanation of Touches see [ArcGIS Touches](https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#touches)
+        or Shapely's [`object.touches`][].
         """
 
     def overlaps(
@@ -149,8 +140,8 @@ class GeometricRelationships:
         Whether this and the other geometry are of the same geometry type,
         AND their intersection is also of the same geometry type BUT is not equal to either.
 
-        For further explanation of Overlaps see `ArcGIS Overlaps <https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#overlaps>`_
-        or Shapely's `object.overlaps`.
+        For further explanation of Overlaps see [ArcGIS Overlaps](https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#overlaps)
+        or Shapely's [`object.overlaps`][].
         """
 
     def intersects(
@@ -161,8 +152,8 @@ class GeometricRelationships:
         Whether this and the other geometry share ANY point(s).
         If this geometries contains, is within, crosses, touches, or overlaps the other geometry, they intersect.
 
-        For further explanation of Intersects see `ArcGIS Intersects <https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#intersects>`_
-        or Shapely's `object.intersects`.
+        For further explanation of Intersects see [ArcGIS Intersects](https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#intersects)
+        or Shapely's [`object.intersects`][].
         """
 
     def disjoint(
@@ -174,8 +165,8 @@ class GeometricRelationships:
 
         Disjoint is the inverse of Intersects.
 
-        For further explanation of Disjoint see `ArcGIS Disjoint <https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#disjoint>`_
-        or Shapely's `object.disjoint`.
+        For further explanation of Disjoint see [ArcGIS Disjoint](https://developers.arcgis.com/geoanalytics/core-concepts/spatial-relationships/#disjoint)
+        or Shapely's [`object.disjoint`][].
         """
 
 class GeometricOperations:
@@ -210,7 +201,7 @@ class GeometricOperations:
 
         Intersection is the inverse of Difference.
 
-        For further explanation of Intersection see Shapely's `object.intersection`.
+        For further explanation of Intersection see Shapely's [`object.intersection`][].
         """
 
     @overload
@@ -237,19 +228,19 @@ class GeometricOperations:
 
         Difference is the inverse of Intersection.
 
-        For further explanation of Difference see Shapely's `object.difference`.
+        For further explanation of Difference see Shapely's [`object.difference`][].
         """
 
     def union(self, other: AnyGeometryInputs) -> GeometryCollection:
         """
         dissolved union of this geometry and the other geometry
 
-        For further explanation of Union see Shapely's `object.union`.
+        For further explanation of Union see Shapely's [`object.union`][].
         """
 
 class MultiGeometry:
     """common properties and methods for multi-geometries"""
-    
+
     @overload
     def parts(self: MultiSphericalPoint) -> list[SphericalPoint]: ...
     @overload
@@ -319,7 +310,7 @@ class MultiGeometry:
         """
         overlapping regions between these geometries, if any
 
-        For further explanation of Intersection see Shapely's `object.intersection`.
+        For further explanation of Intersection see Shapely's [`object.intersection`][].
         """
 
     @overload
@@ -338,7 +329,7 @@ class MultiGeometry:
         """
         non-overlapping regions between these geometries
 
-        For further explanation of Symmetric Difference see Shapely's `object.symmetric_difference`.
+        For further explanation of Symmetric Difference see Shapely's [`object.symmetric_difference`][].
         """
 
 class GeometryCollection(Geometry):
@@ -618,7 +609,7 @@ class SphericalPolygon(Geometry, GeometricRelationships, GeometricOperations):
     polygon on the sphere, represented by a **counterclockwise** [`ArcString`][] (assumed to be closed) to form the boundary, and a [`SphericalPoint`][] guaranteed to be inside the polygon (inferred if not provided)
 
     !!! attention
-    
+
         The inside of a `SphericalPolygon` is **always** assumed to be the area **to the left of the boundary**.
         Thus, passing a clockwise boundary will make the "inside" of the polygon
         the **entire surface area of the sphere sans the area enclosed by the boundary**.

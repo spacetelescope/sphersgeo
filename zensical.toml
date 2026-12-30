@@ -125,7 +125,7 @@ default_handler = "python"
 enable_inventory = true
 
 [project.plugins.mkdocstrings.handlers.python]
-paths = ["src/python/sphersgeo"]
+paths = ["src/python", "src"]
 inventories = ["https://docs.python.org/3/objects.inv", "https://numpy.org/doc/stable/objects.inv", "https://shapely.readthedocs.io/en/latest/objects.inv", "https://gwcs.readthedocs.io/en/latest/objects.inv", "https://docs.astropy.org/en/stable/objects.inv"]
 
 [project.plugins.mkdocstrings.handlers.python.options]
@@ -138,6 +138,7 @@ extensions = [
   # Copy docstrings from parent class for classes/methods without docstrings
   "griffe_inherited_docstrings"
 ]
+show_overloads = false
 filters = "public"
 inherited_members = true
 show_if_no_docstring = true
@@ -145,7 +146,7 @@ members_order = "source"
 allow_inspection = true
 show_bases = false
 show_root_heading = true
-# separate_signature = true
+separate_signature = false
 show_signature_annotations = true
 show_signature_type_parameters = true
 signature_crossrefs = true

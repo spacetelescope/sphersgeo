@@ -1,5 +1,4 @@
 import numpy as np
-
 import sphersgeo
 
 __all__ = ["footprint_from_wcs"]
