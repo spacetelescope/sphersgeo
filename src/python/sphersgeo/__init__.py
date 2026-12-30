@@ -1,4 +1,4 @@
-from typing import Any, TypeAlias
+from typing import Any
 
 import numpy as np
 
@@ -35,11 +35,11 @@ __all__ = [
     "from_wkt",
 ]
 
-AnyGeometry: TypeAlias = (  # noqa: UP040
+type AnyGeometry = (
     SphericalPoint | MultiSphericalPoint | ArcString | MultiArcString | SphericalPolygon | MultiSphericalPolygon
 )
 
-SphericalPointInputs: TypeAlias = (  # noqa: UP040
+type SphericalPointInputs = (
     tuple[float, float]
     | np.ndarray[tuple[2], np.dtype[np.float64]]
     | tuple[float, float, float]
@@ -49,7 +49,7 @@ SphericalPointInputs: TypeAlias = (  # noqa: UP040
     | SphericalPoint
 )
 
-MultiSphericalPointInputs: TypeAlias = (  # noqa: UP040
+type MultiSphericalPointInputs = (
     list[SphericalPointInputs]
     | np.ndarray[tuple[Any, 2], np.dtype[np.float64]]
     | np.ndarray[tuple[Any, 3], np.dtype[np.float64]]
@@ -57,19 +57,15 @@ MultiSphericalPointInputs: TypeAlias = (  # noqa: UP040
     | MultiSphericalPoint
 )
 
-ArcStringInputs: TypeAlias = MultiSphericalPointInputs | ArcString  # noqa: UP040
+type ArcStringInputs = MultiSphericalPointInputs | ArcString
 
-MultiArcStringInputs: TypeAlias = list[ArcStringInputs] | str | MultiArcString  # noqa: UP040
+type MultiArcStringInputs = list[ArcStringInputs] | str | MultiArcString
 
-SphericalPolygonInputs: TypeAlias = (  # noqa: UP040
-    ArcStringInputs | tuple[ArcStringInputs, SphericalPointInputs] | str | SphericalPolygon
-)
+type SphericalPolygonInputs = ArcStringInputs | tuple[ArcStringInputs, SphericalPointInputs] | str | SphericalPolygon
 
-MultiSphericalPolygonInputs: TypeAlias = (  # noqa: UP040
-    list[SphericalPolygonInputs] | str | MultiSphericalPolygon
-)
+type MultiSphericalPolygonInputs = list[SphericalPolygonInputs] | str | MultiSphericalPolygon
 
-AnyGeometryInputs: TypeAlias = (  # noqa: UP040
+type AnyGeometryInputs = (
     SphericalPointInputs
     | MultiSphericalPointInputs
     | ArcStringInputs
@@ -78,6 +74,4 @@ AnyGeometryInputs: TypeAlias = (  # noqa: UP040
     | MultiSphericalPolygonInputs
 )
 
-MultiGeometry: TypeAlias = (  # noqa: UP040
-    MultiSphericalPoint | MultiArcString | MultiSphericalPolygon
-)
+type MultiGeometry = MultiSphericalPoint | MultiArcString | MultiSphericalPolygon

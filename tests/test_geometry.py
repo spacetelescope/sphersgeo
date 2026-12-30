@@ -14,7 +14,7 @@ TEST_MULTIGEOMETRIES = {
     for name, entry in TEST_GEOMETRIES.items()
     if isinstance(
         entry[-1],
-        sphersgeo.MultiGeometry,
+        sphersgeo.MultiGeometry.__value__,
     )
 }
 
@@ -458,7 +458,7 @@ def test_intersection(a, b):
 
     intersection = geometry_a.intersection(geometry_b)
 
-    assert isinstance(intersection, sphersgeo.GeometryCollection)
+    assert isinstance(intersection, sphersgeo.GeometryCollection.__value__)
 
 
 @pytest.mark.parametrize(
@@ -484,7 +484,7 @@ def test_difference(a, b):
 
     difference = geometry_a.difference(geometry_b)
 
-    assert isinstance(difference, sphersgeo.MultiGeometry | None)
+    assert isinstance(difference, sphersgeo.MultiGeometry.__value__ | None)
     assert difference.area <= geometry_a.area + geometry_b.area
 
 
