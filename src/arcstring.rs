@@ -648,8 +648,9 @@ impl Display for ArcString {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
-            "ArcString({:?}, closed={:?})",
-            self.points.xyzs, self.closed
+            "ArcString({:?}, closed={})",
+            self.points.xyzs,
+            if self.closed { "True" } else { "False" }
         )
     }
 }

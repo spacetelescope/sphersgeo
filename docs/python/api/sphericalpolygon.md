@@ -4,6 +4,4 @@
 
 ::: sphersgeo.MultiSphericalPolygon
 
-::: sphersgeo.from_wcs.polygon_from_wcs
-    options:
-      docstring_style: numpy
+::: sphersgeo.from_wcs.footprint_from_wcs

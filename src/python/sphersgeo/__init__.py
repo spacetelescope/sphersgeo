@@ -13,6 +13,7 @@ from sphersgeo.__core import (
     SphericalPolygon,
     from_wkt,
 )
+from sphersgeo.from_wcs import footprint_from_wcs
 
 AnyGeometry: TypeAlias = (  # noqa: UP040
     SphericalPoint | MultiSphericalPoint | ArcString | MultiArcString | SphericalPolygon | MultiSphericalPolygon
@@ -79,6 +80,7 @@ __all__ = [
     "SphericalPointInputs",
     "SphericalPolygon",
     "SphericalPolygonInputs",
+    "footprint_from_wcs",
     "from_wkt",
 ]
 
